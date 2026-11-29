@@ -13,11 +13,6 @@ let currentView = 'simple';
 // これにより、アプリを開いた日ではなく「実際に変更した日」が常に表示されます。
 const updateNotices = [
     {
-        date: '2026-11-25',
-        ja: '「手袋の取り扱い方」の専用ページを追加しました。使い分け・交換のタイミング・基本の考え方を確認できます。',
-        ne: '“पन्जा प्रयोग गर्ने तरिका” को छुट्टै पृष्ठ थपिएको छ। प्रयोग गर्ने अवस्था, फेर्ने समय र आधारभूत सोच हेर्न सकिन्छ।'
-    },
-    {
         date: '2026-11-22',
         ja: '冬の季節のレシピに「胡桃の卯の花嶺岡和え」を追加しました。',
         ne: 'हिउँदको मौसमी रेसिपीमा “ओखर र ओकाराको मिनाओका शैलीको मिश्रण” थपिएको छ।'
@@ -96,7 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
     displayMenu(0);
     displayRecipeGrid();
     displayFoodSafety();
-    displayGloveHandling();
 });
 
 // ============================================
@@ -310,10 +304,6 @@ function displayFoodSafety() {
     displaySafetyPage(menuData.foodSafety, 'foodSafetyContent');
 }
 
-function displayGloveHandling() {
-    displaySafetyPage(menuData.gloveHandling, 'gloveHandlingContent');
-}
-
 function displaySafetyPage(page, containerId) {
     const container = document.getElementById(containerId);
 
@@ -326,7 +316,7 @@ function displaySafetyPage(page, containerId) {
 
     let html = `
         <section class="food-safety-hero content-area">
-            <span class="food-safety-eyebrow">${containerId === 'gloveHandlingContent' ? 'Glove Guide' : 'Kitchen Safety'}</span>
+            <span class="food-safety-eyebrow">Kitchen Safety</span>
             <h2 class="food-safety-title">${title}</h2>
             ${intro ? `<p class="food-safety-intro">${intro}</p>` : ''}
         </section>
@@ -999,7 +989,6 @@ function toggleLanguage() {
             tabMenus: "献立",
             tabRecipes: "レシピ",
             tabFoodSafety: "食品衛生",
-            tabGloveHandling: "手袋の取り扱い方",
             search: "料理名やカテゴリーで検索..."
         },
         ne: {
@@ -1007,7 +996,6 @@ function toggleLanguage() {
             tabMenus: "मेनु",
             tabRecipes: "रेसिपी",
             tabFoodSafety: "खाद्य स्वच्छता",
-            tabGloveHandling: "पन्जा प्रयोग गर्ने तरिका",
             search: "परिकारको नाम वा श्रेणी खोज्नुहोस्..."
         }
     };
@@ -1018,7 +1006,6 @@ function toggleLanguage() {
     document.getElementById('tabMenus').textContent = lang.tabMenus;
     document.getElementById('tabRecipes').textContent = lang.tabRecipes;
     document.getElementById('tabFoodSafety').textContent = lang.tabFoodSafety;
-    document.getElementById('tabGloveHandling').textContent = lang.tabGloveHandling;
     document.getElementById('tabUpdates').textContent = tabUpdatesLabel;
     document.getElementById('searchInput').placeholder = lang.search;
     renderSeasonButtons();
@@ -1026,7 +1013,6 @@ function toggleLanguage() {
     renderUpdateNotices();
     renderUpdateBanner();
     displayFoodSafety();
-    displayGloveHandling();
     
     // bodyクラスの切り替え
     if (currentLanguage === 'ne') {
