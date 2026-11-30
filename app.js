@@ -13,6 +13,11 @@ let currentView = 'simple';
 // これにより、アプリを開いた日ではなく「実際に変更した日」が常に表示されます。
 const updateNotices = [
     {
+        date: '2026-11-30',
+        ja: '「手袋と手洗いのルール」のページを追加しました。「食品衛生」タブのいちばん上から見られます。',
+        ne: '“पन्जा र हात धुने नियम” पृष्ठ थपिएको छ। “खाद्य स्वच्छता” ट्याबको सबैभन्दा माथिबाट हेर्न सकिन्छ।'
+    },
+    {
         date: '2026-11-22',
         ja: '冬の季節のレシピに「胡桃の卯の花嶺岡和え」を追加しました。',
         ne: 'हिउँदको मौसमी रेसिपीमा “ओखर र ओकाराको मिनाओका शैलीको मिश्रण” थपिएको छ।'
@@ -91,6 +96,11 @@ document.addEventListener('DOMContentLoaded', () => {
     displayMenu(0);
     displayRecipeGrid();
     displayFoodSafety();
+
+    // 手袋ページの「戻る」ボタン（index.html#safety）から来たときは食品衛生タブを開く
+    if (location.hash === '#safety') {
+        switchTab('foodSafety');
+    }
 });
 
 // ============================================
@@ -1007,6 +1017,7 @@ function toggleLanguage() {
     document.getElementById('tabRecipes').textContent = lang.tabRecipes;
     document.getElementById('tabFoodSafety').textContent = lang.tabFoodSafety;
     document.getElementById('tabUpdates').textContent = tabUpdatesLabel;
+    document.getElementById('tabGloveRule').textContent = currentLanguage === 'ja' ? '手袋と手洗いのルール' : 'पन्जा र हात धुने नियम';
     document.getElementById('searchInput').placeholder = lang.search;
     renderSeasonButtons();
     renderMenuButtons();
