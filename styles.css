@@ -337,6 +337,33 @@ body {
     border-color: var(--accent-color);
 }
 
+/* 年末年始などの特別献立ボタン（春夏秋冬とは別枠） */
+.season-divider {
+    width: 1px;
+    align-self: stretch;
+    margin: 0 6px;
+    background: var(--border-strong);
+    opacity: 0.6;
+}
+
+.season-btn--special {
+    color: #9b2c2c;
+    border-color: #c98a7a;
+    background-color: rgba(255, 244, 240, 0.7);
+}
+
+.season-btn--special:hover {
+    color: #7d1f1f;
+    border-color: #9b2c2c;
+    background-color: rgba(255, 236, 230, 0.95);
+}
+
+.season-btn--special.active {
+    background-color: #9b2c2c;
+    border-color: #9b2c2c;
+    color: white;
+}
+
 .tabs {
     display: flex;
     flex-wrap: wrap;

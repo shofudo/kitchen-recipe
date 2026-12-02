@@ -13,6 +13,11 @@ let currentView = 'simple';
 // これにより、アプリを開いた日ではなく「実際に変更した日」が常に表示されます。
 const updateNotices = [
     {
+        date: '2026-12-02',
+        ja: '「🎍 年末年始」ボタンを追加しました。大晦日・三が日・三が日朝食・三が日連泊朝食の献立が見られます。',
+        ne: '“🎍 नयाँ वर्ष” बटन थपिएको छ। वर्षको अन्तिम दिन, नयाँ वर्षका ३ दिन, ३ दिनको बिहानको खाना र लगातार बस्ने पाहुनाको बिहानको खानाको मेनु हेर्न सकिन्छ।'
+    },
+    {
         date: '2026-11-30',
         ja: '「手袋と手洗いのルール」のページを追加しました。「食品衛生」タブのいちばん上から見られます。',
         ne: '“पन्जा र हात धुने नियम” पृष्ठ थपिएको छ। “खाद्य स्वच्छता” ट्याबको सबैभन्दा माथिबाट हेर्न सकिन्छ।'
@@ -654,7 +659,13 @@ function isMenuItemVisible(item) {
            (item.category_ne && item.category_ne.toLowerCase().includes(searchTerm));
 }
 
+// データ内の改行（\n）は画面上で改行して表示する
 function formatMenuAnnotations(text) {
+    if (!text) return text;
+    return formatMenuAnnotationsLine(text).replace(/\n/g, '<br>');
+}
+
+function formatMenuAnnotationsLine(text) {
     if (!text) return text;
     // ※ で始まる場合はテキスト全体を色付け
     if (text.startsWith('※')) {
@@ -1109,12 +1120,23 @@ console.log('✅ キッチンマニュアルアプリが正常に起動しまし
 // シーズンボタンを menu-data.js の seasons から動的生成する
 function renderSeasonButtons() {
     const selector = document.getElementById('seasonSelector');
-    selector.innerHTML = Object.keys(menuData.seasons).map(key => {
+    const keys = Object.keys(menuData.seasons);
+    const buttonHtml = key => {
         const season = menuData.seasons[key];
         const label = currentLanguage === 'ja' ? season.label_ja : season.label_ne;
         const isActive = key === currentSeason ? ' active' : '';
-        return `<button class="season-btn${isActive}" data-season="${key}" onclick="switchSeason('${key}')">${label}</button>`;
-    }).join('');
+        const special = season.special ? ' season-btn--special' : '';
+        return `<button class="season-btn${special}${isActive}" data-season="${key}" onclick="switchSeason('${key}')">${label}</button>`;
+    };
+    // 通常の季節（春夏秋冬）と、特別献立（年末年始など "special": true）を分けて表示
+    const normalKeys = keys.filter(key => !menuData.seasons[key].special);
+    const specialKeys = keys.filter(key => menuData.seasons[key].special);
+    let html = normalKeys.map(buttonHtml).join('');
+    if (specialKeys.length > 0) {
+        html += `<span class="season-divider" aria-hidden="true"></span>`;
+        html += specialKeys.map(buttonHtml).join('');
+    }
+    selector.innerHTML = html;
 }
 
 // メニューボタンを動的に生成する
