@@ -13,6 +13,11 @@ let currentView = 'simple';
 // これにより、アプリを開いた日ではなく「実際に変更した日」が常に表示されます。
 const updateNotices = [
     {
+        date: '2026-12-11',
+        ja: '大晦日の献立に「柚子味噌のレシピ」を追加しました。揚物のところをタップすると開きます。',
+        ne: 'वर्षको अन्तिम दिनको मेनुमा “युजु मिसोको रेसिपी” थपिएको छ। तारेको परिकारको भागमा थिचेर खोल्न सकिन्छ।'
+    },
+    {
         date: '2026-12-02',
         ja: '「🎍 年末年始」ボタンを追加しました。大晦日・三が日・三が日朝食・三が日連泊朝食の献立が見られます。',
         ne: '“🎍 नयाँ वर्ष” बटन थपिएको छ। वर्षको अन्तिम दिन, नयाँ वर्षका ३ दिन, ३ दिनको बिहानको खाना र लगातार बस्ने पाहुनाको बिहानको खानाको मेनु हेर्न सकिन्छ।'
@@ -629,6 +634,10 @@ function displayMenuSimple(index) {
         categories[key].items.forEach(item => {
             const name = isJa ? item.name_ja : (item.name_ne || item.name_ja);
             const kana = getItemKana(item.name_ja);
+            if (item.recipe) {
+                html += renderMenuItemRecipeHtml(item, `🍋 ${name}${kanaHtml(kana)}`, 'simple-item');
+                return;
+            }
             html += `<div class="simple-item">${formatMenuAnnotations(name)}${kanaHtml(kana)}</div>`;
         });
 
@@ -683,7 +692,29 @@ function formatMenuAnnotationsLine(text) {
     return text;
 }
 
+// 献立の項目に "recipe" があれば、タップで開く折りたたみ表示にする
+function renderMenuItemRecipeHtml(item, summaryHtml, className) {
+    const isJa = currentLanguage === 'ja';
+    const sections = (item.recipe.sections || []).map(section => {
+        const title = isJa ? section.title_ja : (section.title_ne || section.title_ja);
+        const lines = isJa ? section.items_ja : (section.items_ne || section.items_ja);
+        return `<section>
+            <h4>${title}</h4>
+            <ul>${lines.map(line => `<li>${formatMenuAnnotations(line)}</li>`).join('')}</ul>
+        </section>`;
+    }).join('');
+    const hint = isJa ? '※タップで開く' : '※थिचेर खोल्ने';
+    return `<details class="${className} menu-item-recipe">
+        <summary>${summaryHtml}<span class="menu-item-recipe-hint">${hint}</span></summary>
+        <div class="menu-item-recipe-body">${sections}</div>
+    </details>`;
+}
+
 function renderMenuItemHtml(item, isSub = false) {
+    if (item.recipe) {
+        const summary = `🍋 ${highlightText(currentLanguage === 'ja' ? item.name_ja : (item.name_ne || item.name_ja))}`;
+        return renderMenuItemRecipeHtml(item, summary, `menu-item${isSub ? ' sub-item' : ''}`);
+    }
     return `<div class="menu-item${isSub ? ' sub-item' : ''}">
         <div class="item-name-ja">${formatMenuAnnotations(highlightText(item.name_ja))}</div>
         ${item.name_ne ? `<div class="item-name-ne">${formatMenuAnnotations(highlightText(item.name_ne))}</div>` : ''}

@@ -940,6 +940,40 @@ body.lightbox-open {
     color: #b03a10;
 }
 
+/* 献立内の折りたたみレシピ（タップで開く） */
+.menu-item-recipe summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.menu-item-recipe-hint {
+    margin-left: 8px;
+    font-size: 0.75rem;
+    font-weight: normal;
+    color: var(--text-light);
+}
+
+.menu-item-recipe[open] .menu-item-recipe-hint {
+    display: none;
+}
+
+.menu-item-recipe-body {
+    padding: 8px 4px 2px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+.menu-item-recipe-body h4 {
+    margin: 8px 0 4px;
+    font-size: 0.88rem;
+}
+
+.menu-item-recipe-body ul {
+    margin: 0;
+    padding-left: 0.6em;
+    list-style: none;
+}
+
 .menu-paren {
     color: #4a7a5a;
 }
