@@ -14,6 +14,11 @@ let currentView = 'simple';
 const updateNotices = [
     {
         date: '2026-12-11',
+        ja: '冬の連泊極上懐石の刺身を「鯛と甘海老の合混ぜ」に変更し、分量・切り方と「調味料」（辛子醤油・三つ葉ポン酢の作り方）を追加しました。調味料はタップすると開きます。',
+        ne: 'हिउँदको लगातार बस्ने पाहुनाको काइसेकीको सासिमी “ताइ र आमाएबीको मिश्रण” मा बदलिएको छ, र मात्रा, काट्ने तरिका र “मसला / सस” (तोरी सोया सस र मित्सुबा पोन्जु बनाउने तरिका) थपिएको छ। मसला / सस थिचेर खोल्न सकिन्छ।'
+    },
+    {
+        date: '2026-12-11',
         ja: '大晦日の献立に「柚子味噌のレシピ」を追加しました。揚物のところをタップすると開きます。',
         ne: 'वर्षको अन्तिम दिनको मेनुमा “युजु मिसोको रेसिपी” थपिएको छ। तारेको परिकारको भागमा थिचेर खोल्न सकिन्छ।'
     },
@@ -635,7 +640,7 @@ function displayMenuSimple(index) {
             const name = isJa ? item.name_ja : (item.name_ne || item.name_ja);
             const kana = getItemKana(item.name_ja);
             if (item.recipe) {
-                html += renderMenuItemRecipeHtml(item, `🍋 ${name}${kanaHtml(kana)}`, 'simple-item');
+                html += renderMenuItemRecipeHtml(item, `${item.recipe.icon || '🍋'} ${name}${kanaHtml(kana)}`, 'simple-item');
                 return;
             }
             html += `<div class="simple-item">${formatMenuAnnotations(name)}${kanaHtml(kana)}</div>`;
@@ -712,7 +717,7 @@ function renderMenuItemRecipeHtml(item, summaryHtml, className) {
 
 function renderMenuItemHtml(item, isSub = false) {
     if (item.recipe) {
-        const summary = `🍋 ${highlightText(currentLanguage === 'ja' ? item.name_ja : (item.name_ne || item.name_ja))}`;
+        const summary = `${item.recipe.icon || '🍋'} ${highlightText(currentLanguage === 'ja' ? item.name_ja : (item.name_ne || item.name_ja))}`;
         return renderMenuItemRecipeHtml(item, summary, `menu-item${isSub ? ' sub-item' : ''}`);
     }
     return `<div class="menu-item${isSub ? ' sub-item' : ''}">
