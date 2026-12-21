@@ -13,6 +13,11 @@ let currentView = 'simple';
 // これにより、アプリを開いた日ではなく「実際に変更した日」が常に表示されます。
 const updateNotices = [
     {
+        date: '2026-12-21',
+        ja: '大晦日の献立に「盛り付け例」の写真を追加しました（蕎麦寿司・独活と鮑の天麩羅・とちぎ和牛フィレ塩焼き・御飯のお供）。📷のところをタップすると開きます。',
+        ne: 'वर्षको अन्तिम दिनको मेनुमा “सजाउने उदाहरण” का फोटोहरू थपिएका छन् (सोबा सुशी, उदो र अबालोनको टेम्पुरा, तोचिगी वाग्यु फिलेको नुन ग्रिल, भातसँग खाने परिकार)। 📷 भएको ठाउँमा थिचेर खोल्न सकिन्छ।'
+    },
+    {
         date: '2026-12-11',
         ja: '冬の連泊極上懐石の刺身を「鯛と甘海老の合混ぜ」に変更し、分量・切り方と「調味料」（辛子醤油・三つ葉ポン酢の作り方）を追加しました。調味料はタップすると開きます。',
         ne: 'हिउँदको लगातार बस्ने पाहुनाको काइसेकीको सासिमी “ताइ र आमाएबीको मिश्रण” मा बदलिएको छ, र मात्रा, काट्ने तरिका र “मसला / सस” (तोरी सोया सस र मित्सुबा पोन्जु बनाउने तरिका) थपिएको छ। मसला / सस थिचेर खोल्न सकिन्छ।'
@@ -708,10 +713,15 @@ function renderMenuItemRecipeHtml(item, summaryHtml, className) {
             <ul>${lines.map(line => `<li>${formatMenuAnnotations(line)}</li>`).join('')}</ul>
         </section>`;
     }).join('');
+    // "image" があれば写真を表示する（閉じている間は読み込まない）
+    const imageAlt = isJa ? item.name_ja : (item.name_ne || item.name_ja);
+    const image = item.recipe.image
+        ? `<img src="${item.recipe.image}" alt="${escapeHtmlAttribute(imageAlt)}" class="menu-item-photo" loading="lazy">`
+        : '';
     const hint = isJa ? '※タップで開く' : '※थिचेर खोल्ने';
     return `<details class="${className} menu-item-recipe">
         <summary>${summaryHtml}<span class="menu-item-recipe-hint">${hint}</span></summary>
-        <div class="menu-item-recipe-body">${sections}</div>
+        <div class="menu-item-recipe-body">${image}${sections}</div>
     </details>`;
 }
 

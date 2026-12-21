@@ -974,6 +974,15 @@ body.lightbox-open {
     list-style: none;
 }
 
+/* 献立内の盛り付け例の写真 */
+.menu-item-photo {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border-radius: 8px;
+}
+
 .menu-paren {
     color: #4a7a5a;
 }
